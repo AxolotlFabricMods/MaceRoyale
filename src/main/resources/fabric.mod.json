@@ -3,13 +3,12 @@
   "id": "maceroyale",
   "version": "${version}",
   "name": "MaceRoyale",
-  "description": "",
+  "description": "A server-side mace battle royale for vanilla Minecraft clients.",
   "authors": [],
   "contact": {
     "repo": "https://github.com/AxolotlFabricMods/MaceRoyale"
   },
   "license": "GPL-3.0",
-  "icon": "assets/maceroyale/icon.png",
   "environment": "server",
   "entrypoints": {
     "main": [
@@ -21,7 +20,8 @@
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric": "*",
-    "minecraft": ">=${minecraft_version}"
+    "fabric-api": "*",
+    "minecraft": "=${minecraft_version}",
+    "java": ">=25"
   }
 }

@@ -4,6 +4,21 @@
   "package": "org.axolotlmods.maceroyale.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "ArenaBlockItemMixin",
+    "ArenaExplosionMixin",
+    "ArenaHopperMixin",
+    "ArenaLevelMixin",
+    "LootAnvilMixin",
+    "LootMenuMixin",
+    "MatchItemPickupMixin",
+    "MatchPlayerListAccess",
+    "MatchPlayerMixin",
+    "TransportConnectionMixin",
+    "TransportEquippableMixin",
+    "TransportGearPacketMixin",
+    "TransportGhastInvoker",
+    "TransportPassengerPacketAccessor",
+    "TransportServerPlayerMixin"
   ],
   "client": [
   ],

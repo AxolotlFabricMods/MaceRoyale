@@ -6,11 +6,30 @@ plugins {
 repositories {
 }
 
+sourceSets {
+    gametest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
 loom {
+    serverOnlyMinecraftJar()
     mods {
-        serverOnlyMinecraftJar()
         "maceroyale" {
             sourceSet sourceSets.main
+        }
+        "maceroyale_gametest" {
+            sourceSet sourceSets.gametest
+        }
+    }
+    runs {
+        gameTest {
+            server()
+            source sourceSets.gametest
+            runDir "run/gametest"
+            vmArg "-Dfabric-api.gametest=true"
+            vmArg "-Dfabric-api.gametest.report-file=reports/results.xml"
         }
     }
 }
@@ -19,14 +38,24 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    testImplementation "org.junit.jupiter:junit-jupiter:5.13.4"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.13.4"
+}
+
+tasks.named("test", Test) {
+    useJUnitPlatform()
 }
 
 processResources {
-    def version = project.version
-    inputs.property "version", version
+    def metadata = [
+        version: project.version,
+        loader_version: project.loader_version,
+        minecraft_version: project.minecraft_version
+    ]
+    inputs.properties metadata
 
     filesMatching("fabric.mod.json") {
-        expand "version": version
+        expand metadata
     }
 }
 
